@@ -8,6 +8,8 @@ All notable changes to this project are documented here. The format is based on 
 
 - **The arm-gated eyestruct row moves to 1.4.0.** `test.yml` installs `eyestruct@1.4.0` (was `1.1.0`). 1.4.0 is additive, so the browserless `gate` reads the committed ledger unchanged, and the row stays arm-gated on `labs/.eyes/manifest.yml`.
 
+- **Agent time is a house rule.** `AGENTS.md` carries the maintainer policy near the top: stop when done, stop when stuck, spend budget on understanding, leave the trail. It is prose policy, not a battery check (railyard#125).
+
 ### Fixed: the npm parity gate had no teeth (it passed with the link deleted)
 
 The gate claimed to prove every surface advertises the package on npm, but it
@@ -45,7 +47,6 @@ The landing site moves onto the matrix prestruct 1.5.0 published: `react`/`react
 - **The web lane declares a Node floor** (`web/package.json` `engines.node >=20.19`, vite 8's floor). The repo's own battery still runs on Node 18/20; only the site build needs the newer floor.
 
 No version bump; the repo's own landing site, not the shipped surface.
-
 
 ## [1.0.0] - 2026-11-12
 
