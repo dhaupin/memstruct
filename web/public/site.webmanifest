@@ -4,8 +4,8 @@
   "description": "A memory standard for all: one record format and one merge contract, so any two memory systems exchange memory without a rewrite.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#10131a",
-  "theme_color": "#10131a",
+  "background_color": "#edf3f2",
+  "theme_color": "#edf3f2",
   "lang": "en",
   "icons": [
     {
