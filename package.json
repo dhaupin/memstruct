@@ -32,7 +32,8 @@
     "sync": "coreforge sync",
     "sync:check": "coreforge sync --check",
     "check": "npm run test && npm run lint:language && npm run lint:pins && npm run lint:spec && npm run lint:docs && npm run conform && npm run sync:check && node bin/cli.mjs check",
-    "prepublishOnly": "npm run check"
+    "prepublishOnly": "npm run check",
+    "build:web": "npm run build --prefix web"
   },
   "engines": {
     "node": ">=22"
@@ -59,6 +60,6 @@
   },
   "homepage": "https://github.com/dhaupin/memstruct#readme",
   "devDependencies": {
-    "coreforge": "^0.9.0"
+    "coreforge": "^1.1.1"
   }
 }
