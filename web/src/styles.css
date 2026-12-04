@@ -115,6 +115,10 @@ body {
 }
 .nav-inner { display: flex; align-items: center; gap: 22px; height: 56px; }
 .nav-right { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+/* The launcher sits to the RIGHT of the menu trigger, always. Explicit order
+   so a markup reshuffle cannot flip the pair. */
+.nav-right .nav-burger { order: 1; }
+.nav-right .apps-menu { order: 2; }
 .nav-icon {
   display: flex; align-items: center; justify-content: center;
   background: none; border: none; border-radius: 6px; color: var(--ink-soft);
@@ -158,9 +162,10 @@ html[data-theme="light"] .theme-switch .icon-moon { display: block; }
 }
 .nav-burger:hover { border-color: var(--ink-soft); }
 .nav-burger svg { width: 18px; height: 18px; display: block; }
-.brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-weight: 700; letter-spacing: 0.02em; }
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; color: var(--ink); font-weight: 700; letter-spacing: 0.02em; }
 .brand-logo { width: 22px; height: 22px; display: block; border-radius: 5px; }
 .brand-accent { color: var(--accent); }
+.brand-word { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand-badge { font-size: 10px; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; }
 .nav-links { display: flex; gap: 16px; margin-right: 6px; }
 .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 14px; }
@@ -193,6 +198,8 @@ html[data-theme="light"] .theme-switch .icon-moon { display: block; }
 }
 .nav-sidebar-nav a:hover { color: var(--ink); background: var(--raised); }
 .nav-sidebar-nav a.active { color: var(--accent); background: var(--raised); border-left-color: var(--accent); }
+.nav-sidebar-scheme { padding: 0 18px 10px; }
+.nav-sidebar-scheme .scheme-switch { width: 100%; background-color: var(--raised); border-color: var(--line); }
 
 /* --- hero --- */
 .hero { padding: 72px 0 32px; }
@@ -284,14 +291,16 @@ html[data-theme="light"] .theme-switch .icon-moon { display: block; }
   font-size: clamp(18px, 2.6vw, 24px); line-height: 1.5; font-weight: 600;
   color: var(--ink); max-width: 820px; margin: 0;
 }
-/* The thesis band: a full-bleed pull-quote. The load-bearing phrases carry
-   the accent, the rest stays ink, so the line reads as one designed
-   statement instead of a flat paragraph. Two geometry rules keep the accent
-   rule on the content grid: the band carries the .wrap gutter on both sides
-   (.wrap is content-box, so on narrow screens its left border otherwise
+/* The thesis band: a full-bleed pull-quote. The two load-bearing phrases
+   carry the accent, the rest stays ink - so the line reads as one designed
+   statement instead of a flat paragraph. (Only .hero .accent had a rule;
+   the band's spans were falling back to plain ink, which is why the whole
+   block read as an unstyled wall of bold text.) Two geometry rules keep the
+   accent rule on the content grid: the band carries the .wrap gutter on both
+   sides (.wrap is content-box, so on narrow screens its left border otherwise
    landed flush at x=0 and the block read as a full-bleed bar), and the wrap's
    3px border + 17px pad = the 20px gutter every section uses, so the band
-   box is the same 1000px as its siblings (a 24px pad made it 7px wider). */
+   box is the same width as its siblings (a 24px pad made it 7px wider). */
 .band.thesis { padding-left: 20px; padding-right: 20px; }
 .band.thesis .wrap { border-left: 3px solid var(--accent); padding-left: 17px; }
 .band-line .accent { color: var(--accent); }
@@ -309,8 +318,8 @@ html[data-theme="light"] .theme-switch .icon-moon { display: block; }
 .card h3 { margin: 0 0 8px; font-size: 15px; }
 .card h3 .glyph { color: var(--accent); margin-right: 6px; }
 .card p { margin: 0; color: var(--ink-soft); font-size: 13.5px; }
-/* Inline code inside a card/sub/lede/band: a token-colored chip on the
-   code-bg, so a signature reads as data, not prose. */
+
+/* Inline code inside a card/sub: a token-colored chip on the code-bg. */
 .card code, .section .sub code, .lede code, .band code {
   font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
   font-size: 12.5px; color: var(--ink);
@@ -373,7 +382,7 @@ table.attacks td .why { color: var(--ink-soft); font-size: 12.5px; }
      the gaps tighten, and the wordmark may shrink - so the burger, the only
      menu control below 640px, can never land off-screen (the 431px overflow). */
   .brand-badge { display: none; }
-  .brand { min-width: 0; overflow: hidden; white-space: nowrap; }
+  .brand { min-width: 0; }
   .nav-inner { gap: 8px; }
   .nav-right { gap: 4px; }
 }
