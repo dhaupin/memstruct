@@ -66,6 +66,6 @@
   },
   "homepage": "https://github.com/dhaupin/memstruct#readme",
   "devDependencies": {
-    "coreforge": "1.1.4"
+    "coreforge": "1.1.5"
   }
 }
