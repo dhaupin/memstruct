@@ -34,12 +34,13 @@
     "check": "npm run test && npm run lint:language && npm run lint:pins && npm run lint:spec && npm run lint:docs && npm run conform && npm run sync:check && node bin/cli.mjs check",
     "prepublishOnly": "npm run check",
     "build:web": "npm run build --prefix web",
-    "build": "npm run build --prefix web",
+    "build": "coreforge build",
     "docs": "cd docs && bundle exec jekyll build",
     "lint:packs": "coreforge lint-packs",
     "update": "coreforge update",
     "update:check": "coreforge update --check",
-    "doctor": "coreforge doctor"
+    "doctor": "coreforge doctor",
+    "build:verify": "coreforge build --verify"
   },
   "engines": {
     "node": ">=22"
@@ -66,6 +67,6 @@
   },
   "homepage": "https://github.com/dhaupin/memstruct#readme",
   "devDependencies": {
-    "coreforge": "1.1.6"
+    "coreforge": "1.5.1"
   }
 }
