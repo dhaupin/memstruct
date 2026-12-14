@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Changed: the shell is coreforge 1.5.1
+
+- `coreforge update` took 1.1.6 -> 1.5.1 in one pass: the current docs shell, the resolved theme pack, `docs/assets/site.css` as the site's own seam, `docs/theme.md`, and the shell's CLI reference (the site's own `docs/cli.md` keeps the `cli/` permalink).
+- The 1.5 entry points import site-owned page registries that `update` cannot seed, so `web/src/pages/routes.jsx` (this site's eight routes), `pages/layout.jsx`, `pages/shell.jsx`, `pages/nav.js`, `pages/seo.js` and `web/src/pages.css` are authored here.
+- `site.config.js` gains the keys 1.5 expects at their documented defaults.
+- Receipts: census `forked` -> `template`, `doctor` 23 gates 0 fails, build PASS, battery 51/51.
+
 ### Changed (2026-12-02)
 
 - **The arm-gated eyestruct row moves to 1.4.0.** `test.yml` installs `eyestruct@1.4.0` (was `1.1.0`). 1.4.0 is additive, so the browserless `gate` reads the committed ledger unchanged, and the row stays arm-gated on `labs/.eyes/manifest.yml`.
