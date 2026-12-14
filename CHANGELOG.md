@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format is based on 
 
 ## [Unreleased]
 
+### Changed: the shell is coreforge 1.7.0, and its CLI reference moved off `cli/`
+
+- `coreforge update` took 1.6.0 -> 1.7.0. The shell's CLI reference ships at `docs/shell-cli.md` (`shell-cli/`) instead of colliding with this site's own page: `docs/cli.md` stays memstruct's command page at `cli/`, untouched, and now links to the shell's.
+- `docs/theme.md` took the shell's new wording; the only site-side difference was a stale `version:` line, which the update corrects to this package's version.
+- The shell's `.gitignore` is site-owned now, so a site's own ignore rules survive an update.
+- Receipts: battery 51/51, `npm run check` green, `sync:check` PASS.
+
 ### Changed: the shell is coreforge 1.5.1
 
 - `coreforge update` took 1.1.6 -> 1.5.1 in one pass: the current docs shell, the resolved theme pack, `docs/assets/site.css` as the site's own seam, `docs/theme.md`, and the shell's CLI reference (the site's own `docs/cli.md` keeps the `cli/` permalink).
