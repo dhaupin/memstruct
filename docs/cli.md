@@ -66,3 +66,7 @@ directory to grade your implementation against the same standard.
 
 `0` clean, `1` violations or mismatch, `2` usage. The merge verb never opens a
 socket and never writes outside the paths you name.
+
+## The shell's own verbs
+
+`memstruct` is stamped from coreforge, and the shell's verbs - `create`, `sync`, `build`, `update`, `check`, `doctor` - are documented on <a href="{{ '/shell-cli/' | relative_url }}">the shell's CLI page</a>. This page is memstruct's own command.
