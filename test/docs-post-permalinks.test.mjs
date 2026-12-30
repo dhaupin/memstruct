@@ -17,8 +17,18 @@ import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const NAME = ROOT.split('/').pop()
 const DIR = join(ROOT, 'docs', 'discussions')
+
+// The links in the index are absolute site paths, so the site's base is what they
+// are checked against - and the base is `baseurl` in the docs config, not the name
+// of the directory this checkout happens to sit in. Deriving it from the directory
+// (`ROOT.split('/').pop()`) made the law depend on the clone name: checked out as
+// `memstruct-clone`, a correct index matched nothing and the test failed for a
+// reason no author could see in the diff.
+const CONFIG = readFileSync(join(ROOT, 'docs', '_config.yml'), 'utf8')
+const BASE = CONFIG.match(/^baseurl:\s*(\S+)(?:\s+#.*)?$/m)?.[1]?.replace(/\/$/, '')
+assert.ok(BASE, 'docs/_config.yml: baseurl is what the index links are checked against')
+const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const posts = () => readdirSync(DIR).filter((f) => /^announcing-v.+\.md$/.test(f)).sort()
 
 test('every release-post permalink ends with "/" (a dotted, slashless slug is invisible to the sitemap)', () => {
@@ -37,7 +47,7 @@ test('every release-post permalink ends with "/" (a dotted, slashless slug is in
 
 test('the release-post index lists exactly the post files, by their slash permalinks', () => {
   const index = readFileSync(join(DIR, 'index.md'), 'utf8')
-  const linked = [...index.matchAll(new RegExp(`\\]\\(/${NAME}/discussions/(announcing-v[0-9.]+)/\\)`, 'g'))]
+  const linked = [...index.matchAll(new RegExp(`\\]\\(${escape(BASE)}/discussions/(announcing-v[0-9.]+)/\\)`, 'g'))]
     .map((m) => `${m[1]}.md`)
     .sort()
   assert.deepEqual(
